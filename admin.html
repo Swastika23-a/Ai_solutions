@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Solutions | Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body.admin-bg{background: var(--bg);} 
+    .bg-img{position:fixed;inset:0;z-index:-1;object-fit:cover;width:100%;height:100%}
+    .login-card { max-width: 420px; margin: 4rem auto; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1rem; }
+    .stat { background:#0ea5e9; color:#fff; padding:1rem; border-radius:12px; text-align:center; }
+    canvas { width:100%; height:280px; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:.6rem; border-bottom: 1px solid #e5e7eb; text-align:left; }
+  </style>
+</head>
+<body class="admin-bg">
+  <img src="img7.jpeg" alt="" class="bg-img" />
+  <div class="stat">
+  <div class="stat-num" id="count-survey">0</div>
+  <div>Avg Survey Rating</div>
+</div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>AI-Solutions Admin</h1>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="survey.html">Survey</a>
+          <a href="about.html">About Us</a>
+        <a href="admin.html" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="admin-app">
+    <!-- Login -->
+    <section id="login-view" class="card login-card" aria-labelledby="login-title">
+      <h2 id="login-title">Admin Login</h2>
+      <form id="login-form" class="form" autocomplete="off">
+        <label>Username <input name="user" required /></label>
+        <label>Password <input type="password" name="pass" required /></label>
+        <div class="actions">
+          <button type="submit">Login</button>
+          <small>Demo credentials: <span class="kbd">admin</span> / <span class="kbd">admin123</span></small>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-view" class="card" style="display:none">
+      <h2>Dashboard</h2>
+      <div class="stats" role="region" aria-label="KPIs">
+        <div class="stat"><div class="stat-num" id="count-demos">0</div><div>Scheduled Demos</div></div>
+        <div class="stat"><div class="stat-num" id="count-events">0</div><div>Event Registrations</div></div>
+        <div class="stat"><div class="stat-num" id="count-assistant">0</div><div>AI Assistant Interest</div></div>
+        <div class="stat"><div class="stat-num" id="count-proto">0</div><div>Prototyping Interest</div></div>
+      </div>
+
+      <h3>Requests by Service</h3>
+      <canvas id="barChart" width="900" height="280" aria-label="Requests by Service"></canvas>
+
+      <h3>All Submissions</h3>
+      <div class="table-wrap">
+        <table id="submissions-table">
+          <thead>
+            <tr>
+              <th>Date</th><th>Name</th><th>Email</th><th>Phone</th>
+              <th>Company</th><th>Country</th><th>Interest</th><th>Join Events</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><small>© 2025 AI-Solutions</small></div></footer>
+  <script src="script.js"></script>
+  <script>
+    // Demo-only auth (front-end). Replace with PHP/MySQL for real security.
+    const loginForm = document.getElementById('login-form');
+    const loginView = document.getElementById('login-view');
+    const dashView = document.getElementById('dashboard-view');
+
+    function showDashboard() {
+      loginView.style.display = 'none';
+      dashView.style.display = 'block';
+      window.renderDashboard && window.renderDashboard();
+    }
+
+    if (sessionStorage.getItem('adminLoggedIn') === 'true') showDashboard();
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(loginForm);
+      if (data.get('user') === 'admin' && data.get('pass') === 'admin123') {
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        showDashboard();
+      } else {
+        alert('Invalid credentials (demo: admin / admin123)');
+      }
+    });
+  </script>
+  <script>
+async function loadStats() {
+  try {
+    const res = await fetch('stats.php');
+    const data = await res.json();
+
+    // Update KPI cards
+    document.getElementById('count-demos').textContent = data.submissions;
+    document.getElementById('count-events').textContent = data.events;
+    document.getElementById('count-assistant').textContent = data.interest.ai;
+    document.getElementById('count-proto').textContent = data.interest.proto;
+    document.getElementById('count-survey').textContent = data.surveyAvg.toFixed(1);
+
+    // Update chart
+    const ctx = document.getElementById('barChart').getContext('2d');
+    if (window.barChart) window.barChart.destroy(); // destroy old chart if exists
+    window.barChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['AI Assistant', 'Prototyping', 'Both'],
+        datasets: [{
+          label: 'Submissions',
+          data: [data.interest.ai, data.interest.proto, data.interest.both],
+          backgroundColor: ['#3b82f6','#10b981','#f59e0b']
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  } catch (err) {
+    console.error('Failed to load stats', err);
+  }
+}
+
+// Call once on load
+loadStats();
+
+// Optionally refresh every 60s
+setInterval(loadStats, 60000);
+</script>
+
+</body>
+</html>

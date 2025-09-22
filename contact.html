@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Solutions | Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>AI-Solutions</h1>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="survey.html">Survey</a>
+        <a href="about.html">About Us</a>
+      <a href="login.php">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Schedule a Demo / Contact Us</h2>
+    <form method="post" action="submit_demo.php" class="form">
+      <div class="row">
+        <label>Full Name <input type="text" name="name" required placeholder="e.g., Alex Carter" /></label>
+        <label>Email <input type="email" name="email" required placeholder="name@example.com" /></label>
+      </div>
+      <div class="row">
+        <label>Phone <input type="tel" name="phone" required placeholder="+64 21 123 4567" /></label>
+        <label>Company <input type="text" name="company" placeholder="Company Ltd." /></label>
+      </div>
+      <div class="row">
+        <label>Country
+          <select id="country-select" name="country" required>
+            <option value="">Select…</option>
+            <option>New Zealand</option>
+            <option>Australia</option>
+            <option>India</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Singapore</option>
+            <option>Philippines</option>
+            <option>South Africa</option>
+            <option>Germany</option>
+            <option>France</option>
+            <option>Italy</option>
+            <option>Spain</option>
+            <option>Netherlands</option>
+            <option>Japan</option>
+            <option>China</option>
+            <option>Indonesia</option>
+            <option>Malaysia</option>
+            <option>Vietnam</option>
+            <option>Thailand</option>
+            <option>United Arab Emirates</option>
+            <option>Saudi Arabia</option>
+            <option>Qatar</option>
+            <option>Oman</option>
+            <option>Kuwait</option>
+            <option>Turkey</option>
+            <option>Brazil</option>
+            <option>Mexico</option>
+            <option>Argentina</option>
+            <option>Nigeria</option>
+            <option>Kenya</option>
+            <option>Egypt</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Interest
+          <select name="interest" required>
+            <option value="">Select…</option>
+            <option value="ai-assistant">AI Assistant</option>
+            <option value="prototyping">Prototyping</option>
+            <option value="both">Both</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Preferred Event (optional)
+          <select name="preferredEvent">
+            <option value="">Select…</option>
+            <option value="ai-demo">AI Demo Session</option>
+            <option value="proto-workshop">Prototyping Workshop</option>
+          </select>
+        </label>
+      </div>
+      <label class="checkbox"><input type="checkbox" name="joinEvents" /> Join our Promotional Events</label>
+      <div class="actions"><button type="submit">Submit Request</button></div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><small>© 2025 AI-Solutions</small></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Solutions | Services</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .service-card {
+      background: var(--surface, #0f172a);
+      border: 1px solid var(--border, #1e293b);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand, #38bdf8);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+    .service-card h3 {
+      margin: 0.5rem 0;
+      font-size: 1.2rem;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--muted, #9ca3af);
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>AI-Solutions</h1>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html" aria-current="page">Services</a>
+       <a href="feedback.html">Contact</a>
+        <a href="contact.html">Contact</a>
+      <a href="login.php">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Our Services</h2>
+    <p class="text-muted">
+      At AI-Solutions, we provide a range of services to help organizations explore, adopt, and integrate AI into their daily workflows.
+    </p>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>AI Virtual Assistant Solutions</h3>
+        <p>Deploy AI-powered assistants that handle FAQs, support staff, and improve customer service.</p>
+      </div>
+      <div class="service-card">
+        <h3>Rapid Prototyping & MVP Development</h3>
+        <p>Quickly turn ideas into prototypes or minimum viable products that can be tested and validated with real users.</p>
+      </div>
+      <div class="service-card">
+        <h3>Custom Chatbot Development</h3>
+        <p>Design and build tailored chatbots for websites, apps, or internal portals.</p>
+      </div>
+      <div class="service-card">
+        <h3>AI Demo Sessions</h3>
+        <p>Interactive demonstrations of AI capabilities to help teams understand the potential of AI for their workflows.</p>
+      </div>
+      <div class="service-card">
+        <h3>Workshops & Training</h3>
+        <p>Hands-on training sessions to upskill your team in AI tools, prototyping methods, and automation practices.</p>
+      </div>
+      <div class="service-card">
+        <h3>Consulting & Integration</h3>
+        <p>Expert guidance on integrating AI into existing systems and aligning solutions with business goals.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><small>© 2025 AI-Solutions</small></div>
+</footer>
+</body>
+</html>

@@ -109,7 +109,7 @@ function populateCountries(){
   if(!sel) return;
   const keepFirst = Array.from(sel.options).slice(0,1); // 'Select…'
   const countries = [
-    'Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan',
+    'United Kingdom','Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan',
     'Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi',
     'Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo (Congo-Brazzaville)','Costa Rica','Cote d\'Ivoire','Croatia','Cuba','Cyprus','Czechia',
     'Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic',
@@ -122,7 +122,7 @@ function populateCountries(){
     'Kazakhstan','Kenya','Kiribati','Kuwait','Kyrgyzstan',
     'Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg',
     'Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar',
-    'Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway',
+    'Namibia','Nauru','Nepal','Netherlands','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway',
     'Oman',
     'Pakistan','Palau','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal',
     'Qatar',
@@ -166,8 +166,8 @@ function populateCountries(){
     const t = q.toLowerCase();
     if (t.includes('help') || t === 'hi' || t === 'hello') return help();
     if (t.includes('service')) return 'Our services: Virtual Assistant (FAQ deflection), Rapid Prototyping, and Integration Support. See the Services section on the homepage for details.';
-    if (t.includes('time') && (t.includes('demo') || t.includes('session'))) return 'AI Demo Session time: Fridays, 10:00–11:00 AM NZT (Online). Register on the Events page.';
-    if ((t.includes('time') || t.includes('when')) && (t.includes('workshop') || t.includes('prototype'))) return 'Prototyping Workshop time: Every 2nd Wednesday, 9:00–10:30 AM NZT (Studio). Register on the Events page.';
+    if (t.includes('time') && (t.includes('demo') || t.includes('session'))) return 'AI Demo Session time: Fridays, 10:00–11:00 AM GMT (Online). Register on the Events page.';
+    if ((t.includes('time') || t.includes('when')) && (t.includes('workshop') || t.includes('prototype'))) return 'Prototyping Workshop time: Every 2nd Wednesday, 9:00–10:30 AM GMT (Studio). Register on the Events page.';
     if (t.includes('event')) return 'Upcoming events: AI Demo Session and Prototyping Workshop. Open the Events page to register.';
     if (t.includes('price') || t.includes('cost') || t.includes('pricing')) return 'We offer a free demo, pilot pricing, and custom scale plans. Start with the Contact page for a quote.';
     if (t.includes('demo') || t.includes('schedule')) return 'You can schedule a live demo via the Contact page; we respond within 1 business day.';

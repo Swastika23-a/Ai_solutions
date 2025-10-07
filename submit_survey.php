@@ -21,7 +21,7 @@ if ($rating >= 1 && $rating <= 5 && in_array($rec, ['yes','no'], true)) {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
     $st = db()->prepare("INSERT INTO survey_responses (name,email,rating,would_recommend,comments) VALUES (?,?,?,?,?)");
     $st->execute([$name ?: null, $email ?: null, $rating, $rec, $comments ?: null]);
-    header('Location: survey.html?ok=1');
+    header('Location: feedback.html?ok=1');
     exit;
 }
-header('Location: survey.html?err=1');
+header('Location: feedback.html?err=1');

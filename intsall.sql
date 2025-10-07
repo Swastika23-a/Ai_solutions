@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS submissions (
   phone        VARCHAR(60)  NOT NULL,
   company      VARCHAR(160),
   country      VARCHAR(120),
+  job_title    VARCHAR(160),
+  job_details  TEXT,
   interest     ENUM('ai-assistant','prototyping','both') NOT NULL,
   join_events  TINYINT(1) NOT NULL DEFAULT 0,
   INDEX idx_submissions_email (email),

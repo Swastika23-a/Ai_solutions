@@ -31,6 +31,12 @@ $join     = isset($_POST['joinEvents']) ? 1 : 0; // checkbox name matches your f
 $preferred = trim((string)($_POST['preferredEvent'] ?? ''));
 $preferred = mb_substr($preferred, 0, 60);
 
+$jobTitle = trim((string)($_POST['jobTitle'] ?? ''));
+$jobDetails = trim((string)($_POST['jobDetails'] ?? ''));
+// Truncate to safe lengths
+$jobTitle  = mb_substr($jobTitle, 0, 160);
+$jobDetails = mb_substr($jobDetails, 0, 5000);
+
 // Basic guards
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
   http_response_code(422);
@@ -54,10 +60,10 @@ $country = mb_substr($country, 0, 120);
 try {
   $pdo = db();
   $stmt = $pdo->prepare("
-    INSERT INTO submissions (name,email,phone,company,country,interest,join_events)
-    VALUES (?,?,?,?,?,?,?)
+    INSERT INTO submissions (name,email,phone,company,country,job_title,job_details,interest,join_events)
+    VALUES (?,?,?,?,?,?,?,?,?)
   ");
-  $stmt->execute([$name, $email, $phone, $company, $country, $interest, $join]);
+  $stmt->execute([$name, $email, $phone, $company, $country, $jobTitle, $jobDetails, $interest, $join]);
 } catch (Throwable $e) {
   // Log if you want: error_log('contact insert failed: '.$e->getMessage());
   // Redirect back with error flag

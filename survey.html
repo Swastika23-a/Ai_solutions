@@ -2,20 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AI-Solutions | Satisfaction Survey</title>
+  <title>AI-Solutions | Customer Feedback</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <h1>AI-Solutions</h1>
-    <nav class="nav">
+    <div class="header-left">
+      <h1>AI-Solutions</h1>
+      <p class="tagline">AI-powered virtual assistant & rapid prototyping for teams</p>
+    </div>
+    <nav class="nav" aria-label="Primary">
       <a href="index.html">Home</a>
+       <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
       <a href="events.html">Events</a>
       <a href="gallery.html">Gallery</a>
-      <a href="contact.html">Contact</a>
-      <a href="survey.html">Survey</a>
-      <a href="about.html">About Us</a>
+      <a href="articles.html">Articles</a>
+      <a href="past_solutions.html">Past Solutions</a>
+       <a href="feedback.html" aria-current="page">Feedback</a>
+        <a href="contact.html">Contact</a>
       <a href="login.php">Admin</a>
     </nav>
   </div>
@@ -23,7 +29,7 @@
 
 <main class="wrap">
   <section class="card">
-    <h2>Customer Satisfaction Survey</h2>
+    <h2>Customer Feedback</h2>
     <form method="post" action="submit_survey.php" class="form">
       <div class="row">
         <label>Name <input type="text" name="name" placeholder="Optional"></label>
@@ -50,7 +56,32 @@
       <div class="actions"><button type="submit">Submit</button></div>
     </form>
   </section>
+  <section class="card">
+    <h3>What others say</h3>
+    <p class="text-muted">Average rating: <b id="avg-rating">—</b></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Name</th><th>Rating</th><th>Comment</th></tr></thead>
+        <tbody id="fb-list"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
 </main>
+<script>
+// Fetch summary from stats.php and details from a simple endpoint on dashboard.php-like queries
+fetch('stats.php').then(r=>r.json()).then(d=>{
+  const el=document.getElementById('avg-rating'); if(el) el.textContent=(d.surveyAvg||0).toFixed(1)+'★';
+}).catch(()=>{});
+fetch('survey_feed.php').then(r=>r.json()).then(rows=>{
+  const tb=document.getElementById('fb-list'); if(!tb) return; tb.innerHTML='';
+  if(!rows || !rows.length){tb.innerHTML='<tr><td colspan="4" class="muted">No feedback yet.</td></tr>';return}
+  rows.forEach(f=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${f.created_at}</td><td>${f.name||''}</td><td>${f.rating}</td><td>${(f.comments||'')}</td>`;
+    tb.appendChild(tr);
+  });
+}).catch(()=>{});
+</script>
 <!-- Call-to-action ribbon -->
 <section class="cta-call">
   <div class="wrap">
@@ -72,7 +103,7 @@
       </div>
 
       <div class="cta-right">
-        <a class="cta-phone" href="tel:+64800123456">+64 (800) 123 456</a>
+        <a class="cta-phone" href="tel:+441911234567">+44 191 123 4567</a>
         <!-- Optional extras: -->
         <!-- <a class="cta-email" href="mailto:info@ai-solutions.co.nz">info@ai-solutions.co.nz</a> -->
       </div>

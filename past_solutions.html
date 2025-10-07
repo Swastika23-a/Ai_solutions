@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Solutions | Past Solutions</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .case-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .case-card {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .thumb:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .meta { color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
+    .kpi-chip {
+      display: inline-block;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+    .case-card h3 { margin: 0.5rem 0 0; font-size: 1.25rem; font-weight: 700; }
+    .case-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.5rem 0;
+    }
+    .industry-tag {
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .case-benefits { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+    .case-benefits li {
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      position: relative;
+      padding-left: 1.25rem;
+    }
+    .case-benefits li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+      .case-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .case-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-left">
+      <h1>AI-Solutions</h1>
+      <p class="tagline">AI-powered virtual assistant & rapid prototyping for teams</p>
+    </div>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+         <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="articles.html">Articles</a>
+      <a href="past_solutions.html" aria-current="page">Past Solutions</a>
+      <a href="feedback.html">Feedback</a>
+          <a href="contact.html">Contact</a>
+      <a href="login.php">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card pro-blend">
+    <h2>Past Solutions Delivered to Industries</h2>
+    <p class="text-muted">
+      Real-world AI solutions we've implemented across diverse industries. Each engagement delivers measurable results, from reduced support tickets to faster decision-making processes.
+    </p>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Projects Delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Industries Served</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">35%</span>
+        <span class="stat-label">Avg. Efficiency Gain</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="case-grid">
+      <!-- Healthcare -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop" alt="Clinician checking guidance on a tablet" />
+        <h3>Healthcare <span class="kpi-chip">-31% tickets</span></h3>
+        <p>24/7 policy assistant that answers SOP questions, surfaces the latest clinical guidance, and escalates edge cases to on-call leads.</p>
+        <div class="case-details"><span class="meta">Nurses &amp; Clinicians</span><span class="industry-tag">Healthcare</span></div>
+        <ul class="case-benefits">
+          <li>Reduced support tickets by 31%</li>
+          <li>Faster access to clinical protocols</li>
+          <li>Improved patient care efficiency</li>
+        </ul>
+      </article>
+
+      <!-- Manufacturing -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" referrerpolicy="no-referrer"
+          src="https://www.mindinventory.com/blog/wp-content/uploads/2024/07/AI-in-Manufacturing.webp"
+          alt="Factory line with configurable components"
+          onerror="this.onerror=null;this.src='https://picsum.photos/seed/manufacturing/1200/675';" />
+        <h3>Manufacturing <span class="kpi-chip">3h quotes</span></h3>
+        <p>Prototype configurator that translates specs to BOMs and price sheets, cutting quoting time from days to hours.</p>
+        <div class="case-details"><span class="meta">Field Sales</span><span class="industry-tag">Manufacturing</span></div>
+        <ul class="case-benefits">
+          <li>Quote generation in 3 hours vs 3 days</li>
+          <li>Automated BOM generation</li>
+          <li>Improved sales team productivity</li>
+        </ul>
+      </article>
+
+      <!-- Financial Services -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" referrerpolicy="no-referrer"
+          src="https://tse3.mm.bing.net/th/id/OIP.JxjN4cnsNWeRqSYRgcN9TgHaEW?rs=1&pid=ImgDetMain&o=7&rm=3"
+          alt="Compliance dashboard with audit trail"
+          onerror="this.onerror=null;this.src='https://picsum.photos/seed/finance/1200/675';" />
+        <h3>Financial Services <span class="kpi-chip">Audit-ready</span></h3>
+        <p>Private knowledge base with role-based access and audit trails—answers policy questions with cited sources for compliance.</p>
+        <div class="case-details"><span class="meta">Ops &amp; Risk</span><span class="industry-tag">Financial</span></div>
+        <ul class="case-benefits">
+          <li>Source-cited answers for audits</li>
+          <li>Role-based access controls</li>
+          <li>Centralized policy repository</li>
+        </ul>
+      </article>
+
+      <!-- Education -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop" alt="University staff onboarding session" />
+        <h3>Education <span class="kpi-chip">-40% time</span></h3>
+        <p>Onboarding assistant that automates setup steps, answers IT FAQs, and books training slots for new staff.</p>
+        <div class="case-details"><span class="meta">University IT</span><span class="industry-tag">Education</span></div>
+      </article>
+
+      <!-- Retail -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1200&auto=format&fit=crop" alt="Retail support dashboard" />
+        <h3>Retail <span class="kpi-chip">~35% deflection</span></h3>
+        <p>Store-ops FAQ assistant that resolves routine issues (POS, inventory, promos), freeing managers to focus on customers.</p>
+        <div class="case-details"><span class="meta">Store Operations</span><span class="industry-tag">Retail</span></div>
+      </article>
+
+      <!-- Government -->
+      <article class="case-card pro-card">
+        <img class="thumb" loading="lazy" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1200&auto=format&fit=crop" alt="Civic services counter" />
+        <h3>Government <span class="kpi-chip">+18 pp FCR</span></h3>
+        <p>Hybrid assistant that triages citizen requests, gathers context, and hands off neatly to agents for first-contact resolution.</p>
+        <div class="case-details"><span class="meta">Service Desk</span><span class="industry-tag">Government</span></div>
+        <ul class="case-benefits">
+          <li>18% improvement in first-contact resolution</li>
+          <li>Faster citizen service delivery</li>
+          <li>Reduced wait times</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How we work</h2>
+    <ol class="bullets">
+      <li><b>Discovery:</b> Map the journey and pick a KPI worth moving.</li>
+      <li><b>Pilot:</b> Ship a focused prototype in weeks with clear success criteria.</li>
+      <li><b>Scale:</b> Production hardening, governance, training, and analytics.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn primary" href="contact.html">Discuss your use case</a>
+      <a class="btn ghost" href="events.html">Join an event</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><small>© 2025 AI-Solutions</small></div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.pro-card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

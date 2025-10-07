@@ -9,14 +9,21 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <h1>AI-Solutions</h1>
+    <div class="header-left">
+      <h1>AI-Solutions</h1>
+      <p class="tagline">AI-powered virtual assistant & rapid prototyping for teams</p>
+    </div>
     <nav class="nav" aria-label="Primary">
       <a href="index.html">Home</a>
+       <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
       <a href="events.html">Events</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html" aria-current="page">Contact</a>
-      <a href="survey.html">Survey</a>
-        <a href="about.html">About Us</a>
+      <a href="articles.html">Articles</a>
+      <a href="past_solutions.html">Past Solutions</a>
+       <a href="feedback.html">Feedback</a>
+        <a href="contact.html" aria-current="page">Contact</a>
       <a href="login.php">Admin</a>
     </nav>
   </div>
@@ -31,14 +38,20 @@
         <label>Email <input type="email" name="email" required placeholder="name@example.com" /></label>
       </div>
       <div class="row">
-        <label>Phone <input type="tel" name="phone" required placeholder="+64 21 123 4567" /></label>
+        <label>Phone <input type="tel" name="phone" required placeholder="+44 191 123 4567" /></label>
         <label>Company <input type="text" name="company" placeholder="Company Ltd." /></label>
+      </div>
+      <div class="row">
+        <label>Job Title <input type="text" name="jobTitle" placeholder="e.g., IT Manager" /></label>
+        <label>Job Details
+          <textarea name="jobDetails" placeholder="Describe your requirements…"></textarea>
+        </label>
       </div>
       <div class="row">
         <label>Country
           <select id="country-select" name="country" required>
             <option value="">Select…</option>
-            <option>New Zealand</option>
+            <option>United Kingdom</option>
             <option>Australia</option>
             <option>India</option>
             <option>United States</option>
@@ -76,9 +89,14 @@
         <label>Interest
           <select name="interest" required>
             <option value="">Select…</option>
-            <option value="ai-assistant">AI Assistant</option>
-            <option value="prototyping">Prototyping</option>
-            <option value="both">Both</option>
+            <option value="ai-assistant">AI Virtual Assistant</option>
+            <option value="rapid-prototyping">Rapid Prototyping</option>
+            <option value="internal-helpdesk">Internal Helpdesk</option>
+            <option value="onboarding-sops">Onboarding & SOPs</option>
+            <option value="research-assistant">Research Assistant</option>
+            <option value="security-privacy">Security & Privacy</option>
+            <option value="multiple">Multiple Services</option>
+            <option value="consultation">General Consultation</option>
           </select>
         </label>
       </div>
@@ -86,8 +104,10 @@
         <label>Preferred Event (optional)
           <select name="preferredEvent">
             <option value="">Select…</option>
-            <option value="ai-demo">AI Demo Session</option>
-            <option value="proto-workshop">Prototyping Workshop</option>
+            <option value="ai-demo">AI Demo Session (Fridays, 10:00-11:00 AM GMT)</option>
+            <option value="proto-workshop">Prototyping Workshop (2nd Wednesday, 9:00-10:30 AM GMT)</option>
+            <option value="both">Both Events</option>
+            <option value="custom">Custom Consultation</option>
           </select>
         </label>
       </div>

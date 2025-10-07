@@ -22,7 +22,7 @@ try {
 
 /* ---------- Tables ---------- */
 $subs = $pdo->query("
-  SELECT id, created_at,name,email,phone,company,country,interest,join_events
+  SELECT id, created_at,name,email,phone,company,country,job_title,job_details,interest,join_events
   FROM submissions
   ORDER BY created_at DESC
   LIMIT 200
@@ -160,7 +160,7 @@ try {
         <thead>
           <tr>
             <th>Date</th><th>Name</th><th>Email</th><th>Phone</th>
-            <th>Company</th><th>Country</th><th>Interest</th><th>Join Events</th><th>Action</th>
+            <th>Company</th><th>Country</th><th>Job Title</th><th>Job Details</th><th>Interest</th><th>Join Events</th><th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -174,6 +174,8 @@ try {
               <td><?= htmlspecialchars($s['phone']) ?></td>
               <td><?= htmlspecialchars($s['company']) ?></td>
               <td><?= htmlspecialchars($s['country']) ?></td>
+              <td><?= htmlspecialchars($s['job_title'] ?? '') ?></td>
+              <td><?= htmlspecialchars(mb_strimwidth($s['job_details'] ?? '', 0, 80, '…')) ?></td>
               <td><?= htmlspecialchars($s['interest']) ?></td>
               <td><?= !empty($s['join_events']) ? 'Yes' : 'No' ?></td>
               <td>

@@ -4,73 +4,161 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI-Solutions | Gallery</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Your stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Page tweaks -->
+  <style>
+    .page-gallery .wrap { padding-top: 1.25rem; }
+    .gallery-page-intro { color: var(--text-muted); max-width: 70ch; }
+    .gallery.pad-sides { padding-left: 2rem; padding-right: 2rem; }
+    @media (max-width: 600px) {
+      .gallery.pad-sides { padding-left: .5rem; padding-right: .5rem; }
+    }
+    /* gentle bg behind images */
+    .gallery img { background: #f1f5f9; }
+  </style>
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <div class="header-left">
-      <h1>AI-Solutions</h1>
-      <p class="tagline">AI-powered virtual assistant & rapid prototyping for teams</p>
-    </div>
-    <nav class="nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="about.html">About Us</a>
-       <a href="services.html">Services</a>
-      <a href="events.html">Events</a>
-      <a href="gallery.html" aria-current="page">Gallery</a>
-      <a href="contact.html">Contact</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="articles.html">Articles</a>
-      <a href="past_solutions.html">Past Solutions</a>
-         <a href="feedback.html">Feedback</a>
-          <a href="contact.html">Contact</a>
-      <a href="login.php">Admin</a>
-    </nav>
-  </div>
-</header>
+<body class="page-gallery">
 
-<main class="wrap card">
-  <h2>Photo Gallery</h2>
-  <div class="grid gallery">
-    <img src="img1.webp" loading="lazy" decoding="async" />
-    <img src="img 2.webp" loading="lazy" decoding="async" />
-    <img src="img 3.webp"  loading="lazy" decoding="async" />
-    <img src="img4.jpg" loading="lazy" decoding="async" />
-    <img src="img5.webp" loading="lazy" decoding="async" />
-    <img src="img6.jpg" loading="lazy" decoding="async" />
-  </div>
-</main>
-
-<!-- Call-to-action ribbon (same as index) -->
-<section class="cta-call">
-  <div class="wrap">
-    <div class="cta-card" role="region" aria-label="Call AI-Solutions">
-      <span class="cta-arrow" aria-hidden="true"></span>
-
-      <div class="cta-left">
-        <div class="cta-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.86.32 1.7.59 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.27 1.64.47 2.5.59A2 2 0 0 1 22 16.92z"/>
-          </svg>
-        </div>
-
-        <div class="cta-copy">
-          <h2 class="cta-title">Call us for free</h2>
-          <p class="cta-sub">Call us today at +44 191 123 4567 or email info@ai-solutions.co.uk </p>
-        </div>
+  <!-- Header / Nav -->
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <div class="header-left">
+        <h1><span class="ai-text">AI</span><span class="solutions-text">-Solutions</span></h1>
+        <p class="tagline">AI-powered virtual assistant & rapid prototyping for teams</p>
       </div>
-
-      <div class="cta-right">
-        <a class="cta-phone" href="tel:+441911234567">+44 191 123 4567</a>
-      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="articles.html">Articles</a>
+        <a href="past_solutions.html">Past Solutions</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.php">Admin</a>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer class="site-footer">
-  <div class="wrap"><small>© 2025 AI-Solutions</small></div>
-</footer>
+  <!-- Main -->
+  <main class="wrap">
+    <section class="card" aria-labelledby="gal-title">
+      <h2 id="gal-title">Photo Gallery</h2>
+      <p class="gallery-page-intro">
+        A selection of demos, workshops, prototypes, and client sessions from AI-Solutions.
+      </p>
 
+      <!-- GALLERY GRID -->
+      <div class="grid gallery pad-sides" role="list">
+        <!-- If these exact files don’t exist, the script below will auto-try alternatives -->
+        <img data-src="img1.webp"        alt="Showcase: AI workflow board"         loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img%202.webp"     alt="Showcase: Team reviewing results"     loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img%203.webp"     alt="Showcase: Coding a prototype"         loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img4.jpg"         alt="Event highlight: Live demo stage"     loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img5.webp"        alt="Prototype close-up: device view"      loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img6.jpg"         alt="Prototype test stand setup"           loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img7.jpeg"        alt="Workshop: hands-on session"           loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img8.jpg"         alt="Team collaboration during sprint"     loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img9.jpg"        alt="AI assistant interface on screen"     loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img%204.jpg"        alt="Client demo presentation"             loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img%205.webp"       alt="Audience Q&A at event"                loading="lazy" decoding="async" role="listitem" />
+        <img data-src="img%206.jpg"        alt="Hardware prototype in lab"            loading="lazy" decoding="async" role="listitem" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
+      <div class="contact-line">
+        <a href="mailto:info@ai-solutions.co.uk" aria-label="Email AI-Solutions">info@ai-solutions.co.uk</a>
+        <span class="sep">•</span>
+        <a href="tel:+441911234567" aria-label="Call AI-Solutions">+44 191 123 4567</a>
+      </div>
+      <small>© 2025 AI-Solutions</small>
+    </div>
+  </footer>
+
+  <!-- Robust loader: tries alternate paths/extensions and fixes broken images -->
+  <script>
+    (function smartLoad(){
+      const exts = ['webp','jpg','jpeg','png'];          // try these extensions
+      const altDirs = ['', 'assets/img/', 'images/'];    // try these folders
+      const place = 'https://via.placeholder.com/600x400?text=Image+coming+soon';
+
+      // Try multiple candidates for a base name + extension + folder + case
+      async function trySrc(base) {
+        // decode %20 to space for generating alternatives, but keep the original too
+        const decoded = decodeURIComponent(base);
+        const cleaned = decoded.replace(/\s+/g, ''); // remove spaces version
+
+        // extract name + ext if any
+        const m = cleaned.match(/^(.*?)(\.(webp|jpg|jpeg|png))?$/i);
+        const name = m ? m[1] : cleaned;
+        const hasExt = !!m && !!m[2];
+
+        const extList = hasExt ? [m[2].slice(1)] : exts;
+
+        const candidates = [];
+
+        // include exact original (encoded) first
+        candidates.push(base);
+
+        // same with no spaces
+        if (decoded !== cleaned) {
+          candidates.push(cleaned);
+        }
+
+        // build combos: dirs × name × ext × case variants
+        for (const dir of altDirs) {
+          for (const e of extList) {
+            const lower = `${dir}${name}.${e.toLowerCase()}`;
+            const upper = `${dir}${name}.${e.toUpperCase()}`;
+            if (!candidates.includes(lower)) candidates.push(lower);
+            if (!candidates.includes(upper)) candidates.push(upper);
+          }
+        }
+        // also try original with dirs (in case you provided an explicit ext already)
+        if (hasExt) {
+          for (const dir of altDirs) {
+            const path = dir + cleaned;
+            if (!candidates.includes(path)) candidates.push(path);
+          }
+        }
+
+        // Probe HEAD to see which one exists
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            if (res.ok) return url;
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      // Initialize all images that have data-src
+      document.querySelectorAll('img[data-src]').forEach(async img => {
+        const base = img.getAttribute('data-src');
+        const found = await trySrc(base);
+        if (found) {
+          img.src = found;
+        } else {
+          console.warn('Missing image (all attempts failed):', base);
+          img.src = place;
+          img.alt = 'Image coming soon';
+          img.style.opacity = .9;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -19,14 +19,14 @@
       </div>
       <nav class="nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
-         <a href="about.html">About Us</a>
-          <a href="services.html">Services</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
         <a href="events.html">Events</a>
         <a href="gallery.html">Gallery</a>
         <a href="articles.html">Articles</a>
         <a href="past_solutions.html">Past Solutions</a>
-          <a href="feedback.html">Feedback</a>
-         <a href="contact.html">Contact</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="contact.html">Contact</a>
         <a href="login.php">Admin</a>
       </nav>
     </div>
@@ -158,55 +158,6 @@
       </div>
     </section>
 
-    <!-- FEATURES GRID -->
-    <section class="wrap features pro-grid">
-      <article class="feature pro-card">
-        <div class="feature-icon">🤖</div>
-        <h3>AI Virtual Assistant</h3>
-        <p>Answer employee questions, triage tickets, escalate to humans when it matters — safely within your perimeter.</p>
-        <a class="link" href="contact.html">See how it fits your team →</a>
-      </article>
-
-      <article class="feature pro-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Rapid Prototyping</h3>
-        <p>Turn ideas into testable prototypes in days — collect feedback, measure value, and de-risk before committing.</p>
-        <a class="link" href="gallery.html">View sample work →</a>
-      </article>
-
-      <article class="feature pro-card">
-        <div class="feature-icon">🔐</div>
-        <h3>Private by Design</h3>
-        <p>Data isolation, role-based access, and audit logs. Your content never leaves your environment.</p>
-        <a class="link" href="contact.html">Security overview →</a>
-      </article>
-    </section>
-
-
-    <!-- USE CASES -->
-    <section class="wrap features pro-grid">
-      <article class="feature pro-card">
-        <div class="feature-icon">💬</div>
-        <h3>Internal Helpdesk</h3>
-        <p>Deflect repetitive questions 24/7 and route complex issues to humans with full context.</p>
-        <a class="link" href="contact.html">See a helpdesk demo →</a>
-      </article>
-
-      <article class="feature pro-card">
-        <div class="feature-icon">🧭</div>
-        <h3>Onboarding & SOPs</h3>
-        <p>Turn policies and playbooks into conversational guidance that shortens time‑to‑productivity.</p>
-        <a class="link" href="contact.html">Modernise onboarding →</a>
-      </article>
-
-      <article class="feature pro-card">
-        <div class="feature-icon">🔎</div>
-        <h3>Research Assistant</h3>
-        <p>Summarise documents, surface insights, and draft first versions so your team ships faster.</p>
-        <a class="link" href="contact.html">Explore research flows →</a>
-      </article>
-    </section>
-
     <!-- OUR PROCESS -->
     <section class="wrap">
       <div class="card">
@@ -218,29 +169,6 @@
         </ol>
       </div>
     </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="wrap features pro-grid">
-      <article class="feature pro-card">
-        <div class="feature-icon">⭐</div>
-        <h3>"Huge time‑saver for support"</h3>
-        <p>We cut ticket volume by 35% in month one without adding headcount.</p>
-        <span class="text-muted">Operations Lead, Retail</span>
-      </article>
-      <article class="feature pro-card">
-        <div class="feature-icon">⭐</div>
-        <h3>"Prototypes in weeks"</h3>
-        <p>They got us from idea to a working demo our execs loved — fast.</p>
-        <span class="text-muted">Head of Innovation, SaaS</span>
-      </article>
-      <article class="feature pro-card">
-        <div class="feature-icon">⭐</div>
-        <h3>"Private by default"</h3>
-        <p>Data stayed in our environment with the controls our security team needed.</p>
-        <span class="text-muted">CISO, Financial Services</span>
-      </article>
-    </section>
-
 
     <!-- PROBLEM / SOLUTION -->
     <section class="wrap problem">
@@ -262,7 +190,6 @@
         </ol>
       </div>
     </section>
-
 
     <!-- PRICING TIERS -->
     <section class="pricing-section">
@@ -382,20 +309,6 @@
       </div>
     </section>
 
-    <!-- RECENT FEEDBACK FROM SURVEY -->
-    <section class="wrap">
-      <div class="card">
-        <h2>Recent Feedback</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th>Name</th><th>Rating</th><th>Comment</th></tr></thead>
-            <tbody id="home-fb"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
-          </table>
-        </div>
-        <div class="actions" style="margin-top:.6rem"><a class="btn ghost" href="survey.html">View all feedback</a></div>
-      </div>
-    </section>
-
     <!-- CALL RIBBON -->
     <section class="cta-call">
       <div class="wrap">
@@ -509,20 +422,20 @@
   });
 
   // Update homepage average rating with a star icon
-  fetch('stats.php').then(r=>r.json()).then(d=>{
-    var el=document.getElementById('home-rating');
-    if(el){ var v=(d && d.surveyAvg!=null)?Number(d.surveyAvg).toFixed(1):'—'; el.textContent=v+'\u2605'; }
-  }).catch(()=>{});
+  // fetch('stats.php').then(r=>r.json()).then(d=>{
+  //   var el=document.getElementById('home-rating');
+  //   if(el){ var v=(d && d.surveyAvg!=null)?Number(d.surveyAvg).toFixed(1):'—'; el.textContent=v+'\u2605'; }
+  // }).catch(()=>{});
   // Load latest feedback (up to 5)
-  fetch('survey_feed.php').then(r=>r.json()).then(rows=>{
-    var tb=document.getElementById('home-fb'); if(!tb) return; tb.innerHTML='';
-    if(!rows || !rows.length){ tb.innerHTML='<tr><td colspan="4" class="muted">No feedback yet.</td></tr>'; return; }
-    rows.slice(0,5).forEach(f=>{
-      var tr=document.createElement('tr');
-      tr.innerHTML='<td>'+f.created_at+'</td><td>'+(f.name||'')+'</td><td>'+f.rating+'\u2605</td><td>'+(f.comments||'')+'</td>';
-      tb.appendChild(tr);
-    });
-  }).catch(()=>{});
+  // fetch('survey_feed.php').then(r=>r.json()).then(rows=>{
+  //   var tb=document.getElementById('home-fb'); if(!tb) return; tb.innerHTML='';
+  //   if(!rows || !rows.length){ tb.innerHTML='<tr><td colspan="4" class="muted">No feedback yet.</td></tr>'; return; }
+  //   rows.slice(0,5).forEach(f=>{
+  //     var tr=document.createElement('tr');
+  //     tr.innerHTML='<td>'+f.created_at+'</td><td>'+(f.name||'')+'</td><td>'+f.rating+'\u2605</td><td>'+(f.comments||'')+'</td>';
+  //     tb.appendChild(tr);
+  //   });
+  // }).catch(()=>{});
   </script>
 </body>
 </html>

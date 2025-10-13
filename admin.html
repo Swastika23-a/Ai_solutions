@@ -6,33 +6,31 @@
   <title>AI-Solutions | Admin</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    body.admin-bg{background: var(--bg);} 
+    body.admin-bg{background: var(--bg);}
     .bg-img{position:fixed;inset:0;z-index:-1;object-fit:cover;width:100%;height:100%}
-    .login-card { max-width: 420px; margin: 4rem auto; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1rem; }
-    .stat { background:#0ea5e9; color:#fff; padding:1rem; border-radius:12px; text-align:center; }
-    canvas { width:100%; height:280px; }
-    table { width:100%; border-collapse: collapse; }
-    th, td { padding:.6rem; border-bottom: 1px solid #e5e7eb; text-align:left; }
+    .login-card{max-width:420px;margin:4rem auto;}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+    .stat{background:#0ea5e9;color:#fff;padding:1rem;border-radius:12px;text-align:center}
+    canvas{width:100%;height:280px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.6rem;border-bottom:1px solid #e5e7eb;text-align:left}
   </style>
+  <!-- ✅ Add Chart.js (was missing) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="admin-bg">
   <img src="img7.jpeg" alt="" class="bg-img" />
-  <div class="stat">
-  <div class="stat-num" id="count-survey">0</div>
-  <div>Avg Survey Rating</div>
-</div>
 
   <header class="site-header">
     <div class="wrap">
       <h1>AI-Solutions Admin</h1>
       <nav class="nav" aria-label="Primary">
         <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-           <a href="services.html">Services</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
         <a href="events.html">Events</a>
         <a href="gallery.html">Gallery</a>
-         <a href="feedback.html">Feedback</a>
+        <a href="feedback.html">Feedback</a>
         <a href="contact.html">Contact</a>
         <a href="admin.html" aria-current="page">Admin</a>
       </nav>
@@ -56,11 +54,14 @@
     <!-- Dashboard -->
     <section id="dashboard-view" class="card" style="display:none">
       <h2>Dashboard</h2>
+
+      <!-- ✅ KPI row (includes survey avg inside the grid now) -->
       <div class="stats" role="region" aria-label="KPIs">
-        <div class="stat"><div class="stat-num" id="count-demos">0</div><div>Scheduled Demos</div></div>
+        <div class="stat"><div class="stat-num" id="count-demos">0</div><div>Total Submissions</div></div>
         <div class="stat"><div class="stat-num" id="count-events">0</div><div>Event Registrations</div></div>
-        <div class="stat"><div class="stat-num" id="count-assistant">0</div><div>AI Assistant Interest</div></div>
-        <div class="stat"><div class="stat-num" id="count-proto">0</div><div>Prototyping Interest</div></div>
+        <div class="stat"><div class="stat-num" id="count-assistant">0</div><div>AI Assistant Requests</div></div>
+        <div class="stat"><div class="stat-num" id="count-proto">0</div><div>Prototyping Requests</div></div>
+        <div class="stat"><div class="stat-num" id="count-survey">0.0</div><div>Avg Survey Rating</div></div>
       </div>
 
       <h3>Requests by Service</h3>
@@ -72,7 +73,7 @@
           <thead>
             <tr>
               <th>Date</th><th>Name</th><th>Email</th><th>Phone</th>
-              <th>Company</th><th>Country</th><th>Interest</th><th>Join Events</th>
+              <th>Company</th><th>Country</th><th>Service</th><th>Join Events</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -82,18 +83,14 @@
   </main>
 
   <footer class="site-footer"><div class="wrap"><small>© 2025 AI-Solutions</small></div></footer>
-  <script src="script.js"></script>
+
   <script>
-    // Demo-only auth (front-end). Replace with PHP/MySQL for real security.
+    // Demo-only auth (front-end)
     const loginForm = document.getElementById('login-form');
     const loginView = document.getElementById('login-view');
-    const dashView = document.getElementById('dashboard-view');
+    const dashView  = document.getElementById('dashboard-view');
 
-    function showDashboard() {
-      loginView.style.display = 'none';
-      dashView.style.display = 'block';
-      window.renderDashboard && window.renderDashboard();
-    }
+    function showDashboard(){ loginView.style.display='none'; dashView.style.display='block'; loadStats(); }
 
     if (sessionStorage.getItem('adminLoggedIn') === 'true') showDashboard();
 
@@ -101,55 +98,66 @@
       e.preventDefault();
       const data = new FormData(loginForm);
       if (data.get('user') === 'admin' && data.get('pass') === 'admin123') {
-        sessionStorage.setItem('adminLoggedIn', 'true');
+        sessionStorage.setItem('adminLoggedIn','true');
         showDashboard();
       } else {
         alert('Invalid credentials (demo: admin / admin123)');
       }
     });
-  </script>
-  <script>
-async function loadStats() {
-  try {
-    const res = await fetch('stats.php');
-    const data = await res.json();
 
-    // Update KPI cards
-    document.getElementById('count-demos').textContent = data.submissions;
-    document.getElementById('count-events').textContent = data.events;
-    document.getElementById('count-assistant').textContent = data.interest.ai;
-    document.getElementById('count-proto').textContent = data.interest.proto;
-    document.getElementById('count-survey').textContent = data.surveyAvg.toFixed(1);
+    async function loadStats() {
+      try {
+        const res = await fetch('stats.php'); // see PHP below
+        const data = await res.json();
 
-    // Update chart
-    const ctx = document.getElementById('barChart').getContext('2d');
-    if (window.barChart) window.barChart.destroy(); // destroy old chart if exists
-    window.barChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: ['AI Assistant', 'Prototyping', 'Both'],
-        datasets: [{
-          label: 'Submissions',
-          data: [data.interest.ai, data.interest.proto, data.interest.both],
-          backgroundColor: ['#3b82f6','#10b981','#f59e0b']
-        }]
-      },
-      options: {
-        responsive: true,
-        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        // KPIs
+        document.getElementById('count-demos').textContent    = data.submissions;
+        document.getElementById('count-events').textContent   = data.events;
+        document.getElementById('count-assistant').textContent= data.kpi_assistant;
+        document.getElementById('count-proto').textContent    = data.kpi_prototyping;
+        document.getElementById('count-survey').textContent   = (data.surveyAvg ?? 0).toFixed(1);
+
+        // Services bar
+        const labels = [
+          'AI Virtual Assistant','Rapid Prototyping','Custom Chatbot',
+          'AI Demo Sessions','Workshops & Training','Consulting & Integration'
+        ];
+        const svc = data.services || {};
+        const svcData = [
+          svc['ai-virtual-assistant']||0, svc['rapid-prototyping']||0, svc['custom-chatbot']||0,
+          svc['ai-demo-sessions']||0, svc['workshops-training']||0, svc['consulting-integration']||0
+        ];
+
+        const ctx = document.getElementById('barChart').getContext('2d');
+        if (window.barChart) window.barChart.destroy();
+        window.barChart = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets: [{ label:'Requests', data: svcData, borderWidth:1 }] },
+          options: { responsive:true, scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } } },
+                     plugins:{ legend:{ display:false } } }
+        });
+
+        // Table
+        const tbody = document.querySelector('#submissions-table tbody');
+        tbody.innerHTML = '';
+        (data.latest || []).forEach(r => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${r.created_at??''}</td>
+            <td>${r.name??''}</td>
+            <td>${r.email??''}</td>
+            <td>${r.phone??''}</td>
+            <td>${r.company??''}</td>
+            <td>${r.country??''}</td>
+            <td>${r.service_display??''}</td>
+            <td>${r.join_events ? 'Yes':'No'}</td>`;
+          tbody.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error('Failed to load stats', err);
       }
-    });
-  } catch (err) {
-    console.error('Failed to load stats', err);
-  }
-}
-
-// Call once on load
-loadStats();
-
-// Optionally refresh every 60s
-setInterval(loadStats, 60000);
-</script>
-
+    }
+  </script>
 </body>
 </html>

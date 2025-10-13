@@ -6,62 +6,136 @@
   <title>AI-Solutions | Events</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .smaller-photo {
-      max-width: 60%;
-      height: auto;
-      margin: 0 auto;
+    .events-hero {
+      margin: 2rem 0 2.5rem 0;
+    }
+    .events-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .event-card {
+      background: var(--surface, #f7f8fa);
+      border: 1px solid var(--border, #e3e6ea);
+      border-radius: var(--radius-lg, 18px);
+      flex: 1 1 340px;
+      min-width: 320px;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1.5rem 1.5rem 1.2rem 1.5rem;
+      box-sizing: border-box;
+    }
+    .event-card img {
+      width: 100%;
+      max-width: 320px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #e3e6ea;
+      margin: 0 auto 1rem auto;
       display: block;
     }
-    
-    .upcoming-dates {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      margin: 2rem 0;
+    .event-card h3 {
+      margin: 0 0 .5rem 0;
+      font-size: 1.25rem;
     }
-    
+    .ev-meta {
+      font-size: .95rem;
+      color: var(--text-muted, #6b7280);
+      margin-bottom: .7rem;
+    }
+    .event-card ul {
+      margin: .7rem 0 .7rem 1.2rem;
+      padding: 0;
+      font-size: .97rem;
+    }
+    .event-form {
+      margin: .7rem 0 .5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .event-form input[type="email"] {
+      width: 100%;
+      padding: .5rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      margin-top: .2rem;
+    }
+    .event-form .actions {
+      margin-top: .2rem;
+    }
+    .event-actions {
+      margin-top: .5rem;
+    }
+    .event-actions .btn {
+      font-size: .95rem;
+      padding: .3rem .8rem;
+    }
+    .upcoming-dates {
+      background: var(--surface, #f7f8fa);
+      border: 1px solid var(--border, #e3e6ea);
+      border-radius: var(--radius-lg, 18px);
+      padding: 1.5rem;
+      margin: 2.5rem 0 0 0;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .upcoming-dates h3 {
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+    }
     .date-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light, #e3e6ea);
+      font-size: 1rem;
     }
-    
     .date-item:last-child {
       border-bottom: none;
     }
-    
-    .date-info {
-      flex: 1;
-    }
-    
     .date-title {
       font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.25rem;
+      color: var(--text, #222);
+      margin-bottom: 0.15rem;
     }
-    
     .date-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      font-size: 0.93rem;
+      color: var(--text-muted, #6b7280);
     }
-    
     .date-badge {
-      background: var(--primary);
+      background: var(--primary, #2563eb);
       color: white;
       padding: 0.25rem 0.75rem;
-      border-radius: var(--radius);
-      font-size: 0.8rem;
+      border-radius: var(--radius, 8px);
+      font-size: 0.85rem;
       font-weight: 600;
+      margin-left: 1rem;
+      white-space: nowrap;
     }
-    
-    @media (max-width: 768px) {
-      .smaller-photo {
-        max-width: 80%;
+    @media (max-width: 1020px) {
+      .events-grid {
+        flex-direction: column;
+        gap: 1.5rem;
       }
-      
+      .event-card {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .event-card img {
+        height: 100px;
+      }
+      .upcoming-dates {
+        padding: 1rem;
+      }
       .date-item {
         flex-direction: column;
         align-items: flex-start;
@@ -79,132 +153,125 @@
     </div>
     <nav class="nav" aria-label="Primary">
       <a href="index.html">Home</a>
-       <a href="about.html">About Us</a>
-        <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
       <a href="events.html" aria-current="page">Events</a>
       <a href="gallery.html">Gallery</a>
       <a href="articles.html">Articles</a>
       <a href="past_solutions.html">Past Solutions</a>
-       <a href="feedback.html">Feedback</a>
-       <a href="contact.html">Contact</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="contact.html">Contact</a>
       <a href="login.php">Admin</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="card">
+  <section class="events-hero">
     <h2>Upcoming Events</h2>
     <p class="text-muted">Join our upcoming AI sessions and workshops. All events are designed to give you hands-on experience with our solutions.</p>
-
-    <!-- success banner appears when ?registered=1 -->
     <div id="evt-ok" class="alert alert--ok hidden">
       ✅ You're registered. Check your email for details.
     </div>
+  </section>
 
+  <div class="events-grid">
     <!-- Event 1 -->
-    <article class="event" id="ai-demo">
-      <img class="event-photo" src="img1.webp" alt="AI Demo Session photo" loading="lazy" decoding="async" />
-      <div>
-        <h3>AI Demo Session</h3>
-        <p class="ev-meta">Next Session: Friday, January 10, 2025 • 10:00–11:00 AM GMT (Online)</p>
-        <p>AI Demo Sessions –  Experience our AI assistant live in action. See how it answers questions, routes complex issues to humans, and logs analytics you can act on.</p>
-        <ul class="bullets">
-          <li><b>Format:</b> 45‑min live walkthrough + Q&A</li>
-          <li><b>Who should join:</b> IT leads, support managers, innovation teams</li>
-        </ul>
-
-        <form method="post" action="register_event.php" class="event-form">
-          <input type="hidden" name="event_id" value="ev1" />
-          <label>Email
-            <input type="email" name="email" required placeholder="name@example.com" />
-          </label>
-          <div class="actions"><button type="submit" class="btn primary">Register</button></div>
-        </form>
-
-        <div class="event-actions">
-          <a class="btn ghost" target="_blank" rel="noopener"
-             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=AI%20Demo%20Session&dates=20251005T100000Z/20251005T110000Z&details=Experience%20our%20AI%20assistant%20live%20in%20action.&location=Online%20Webinar%20(Zoom%20link%20sent%20after%20registration)&sf=true&output=xml">
-            ➕ Add to Google Calendar
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Event 2 -->
-    <article class="event" id="proto-workshop">
-      <img class="event-photo smaller-photo" src="img5.webp" alt="Prototyping Workshop photo" loading="lazy" decoding="async" />
-      <div>
-        <h3>Prototyping Workshop</h3>
-        <p class="ev-meta">Next Session: Wednesday, January 15, 2025 • 9:00–10:30 AM GMT (Studio)</p>
-        <p>Prototype Workshop – A hands- Bring a real use‑case and leave with a working proof‑of‑concept.</p>
-        <ul class="bullets">
-          <li><b>Format:</b> 90‑min hands‑on session, small group</li>
-          <li><b>Outcomes:</b> validated concept, backlog of next steps</li>
-        </ul>
-
-        <form method="post" action="register_event.php" class="event-form">
-          <input type="hidden" name="event_id" value="ev2" />
-          <label>Email
-            <input type="email" name="email" required placeholder="name@example.com" />
-          </label>
-          <div class="actions"><button type="submit" class="btn primary">Register</button></div>
-        </form>
-
-        <div class="event-actions">
-          <a class="btn ghost" target="_blank" rel="noopener"
-             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prototyping%20Workshop&dates=20251012T090000Z/20251012T103000Z&details=Hands-on%20rapid%20prototyping%20with%20our%20team.&location=AI-Solutions%20Studio%2C%20Wellington&sf=true&output=xml">
-            ➕ Add to Google Calendar
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Upcoming Dates -->
-    <div class="upcoming-dates">
-      <h3>Upcoming Event Dates</h3>
-      <div class="date-item">
-        <div class="date-info">
-          <div class="date-title">AI Demo Session</div>
-          <div class="date-meta">Friday, January 10, 2025 • 10:00-11:00 AM GMT • Online</div>
-        </div>
-        <span class="date-badge">This Week</span>
-      </div>
-      
-      <div class="date-item">
-        <div class="date-info">
-          <div class="date-title">Prototyping Workshop</div>
-          <div class="date-meta">Wednesday, January 15, 2025 • 9:00-10:30 AM GMT • Studio</div>
-        </div>
-        <span class="date-badge">Next Week</span>
-      </div>
-      
-      <div class="date-item">
-        <div class="date-info">
-          <div class="date-title">AI Demo Session</div>
-          <div class="date-meta">Friday, January 17, 2025 • 10:00-11:00 AM GMT • Online</div>
-        </div>
-        <span class="date-badge">Available</span>
-      </div>
-      
-      <div class="date-item">
-        <div class="date-info">
-          <div class="date-title">AI Demo Session</div>
-          <div class="date-meta">Friday, January 24, 2025 • 10:00-11:00 AM GMT • Online</div>
-        </div>
-        <span class="date-badge">Available</span>
-      </div>
-      
-      <div class="date-item">
-        <div class="date-info">
-          <div class="date-title">Prototyping Workshop</div>
-          <div class="date-meta">Wednesday, January 29, 2025 • 9:00-10:30 AM GMT • Studio</div>
-        </div>
-        <span class="date-badge">Available</span>
+    <div class="event-card">
+      <img src="img1.webp" alt="AI Demo Session photo" loading="lazy" decoding="async" />
+      <h3>AI Demo Session</h3>
+      <div class="ev-meta">Next Session: Friday, January 10, 2025 • 10:00–11:00 AM GMT (Online)</div>
+      <p>Experience our AI assistant live in action. See how it answers questions, routes complex issues to humans, and logs analytics you can act on.</p>
+      <ul class="bullets">
+        <li><b>Format:</b> 45‑min live walkthrough + Q&amp;A</li>
+        <li><b>Who should join:</b> IT leads, support managers, innovation teams</li>
+      </ul>
+      <form method="post" action="register_event.php" class="event-form">
+        <input type="hidden" name="event_id" value="ev1" />
+        <label>Email
+          <input type="email" name="email" required placeholder="name@example.com" />
+        </label>
+        <div class="actions"><button type="submit" class="btn primary">Register</button></div>
+      </form>
+      <div class="event-actions">
+        <a class="btn ghost" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=AI%20Demo%20Session&dates=20251005T100000Z/20251005T110000Z&details=Experience%20our%20AI%20assistant%20live%20in%20action.&location=Online%20Webinar%20(Zoom%20link%20sent%20after%20registration)&sf=true&output=xml">
+          ➕ Add to Google Calendar
+        </a>
       </div>
     </div>
+    <!-- Event 2 -->
+    <div class="event-card">
+      <img src="img5.webp" alt="Prototyping Workshop photo" loading="lazy" decoding="async" />
+      <h3>Prototyping Workshop</h3>
+      <div class="ev-meta">Next Session: Wednesday, January 15, 2025 • 9:00–10:30 AM GMT (Studio)</div>
+      <p>Bring a real use‑case and leave with a working proof‑of‑concept. This hands-on session will equip you with the tools and techniques to rapidly develop and test AI prototypes.</p>
+      <ul class="bullets">
+        <li><b>Format:</b> 90‑min hands‑on session • small group</li>
+        <li><b>Outcomes:</b> validated concept, backlog of next steps</li>
+      </ul>
+      <form method="post" action="register_event.php" class="event-form">
+        <input type="hidden" name="event_id" value="ev2" />
+        <label>Email
+          <input type="email" name="email" required placeholder="name@example.com" />
+        </label>
+        <div class="actions"><button type="submit" class="btn primary">Register</button></div>
+      </form>
+      <div class="event-actions">
+        <a class="btn ghost" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prototyping%20Workshop&dates=20251012T090000Z/20251012T103000Z&details=Hands-on%20rapid%20prototyping%20with%20our%20team.&location=AI-Solutions%20Studio%2C%20Wellington&sf=true&output=xml">
+          ➕ Add to Google Calendar
+        </a>
+      </div>
+    </div>
+  </div>
 
-  </section>
+  <!-- Upcoming Dates -->
+  <div class="upcoming-dates">
+    <h3>Upcoming Event Dates</h3>
+    <div class="date-item">
+      <div>
+        <div class="date-title">AI Demo Session</div>
+        <div class="date-meta">Friday, January 10, 2025 • 10:00-11:00 AM GMT • Online</div>
+      </div>
+      <span class="date-badge">This Week</span>
+    </div>
+    <div class="date-item">
+      <div>
+        <div class="date-title">Prototyping Workshop</div>
+        <div class="date-meta">Wednesday, January 15, 2025 • 9:00-10:30 AM GMT • Studio</div>
+      </div>
+      <span class="date-badge">Next Week</span>
+    </div>
+    <div class="date-item">
+      <div>
+        <div class="date-title">AI Demo Session</div>
+        <div class="date-meta">Friday, January 17, 2025 • 10:00-11:00 AM GMT • Online</div>
+      </div>
+      <span class="date-badge">Available</span>
+    </div>
+    <div class="date-item">
+      <div>
+        <div class="date-title">AI & Ethics Webinar</div>
+        <div class="date-meta">Tuesday, January 21, 2025 • 5:00-6:00 PM GMT • Online</div>
+      </div>
+      <span class="date-badge">Available</span>
+    </div>
+    <div class="date-item">
+      <div>
+        <div class="date-title">Advanced ML Techniques</div>
+        <div class="date-meta">Friday, January 24, 2025 • 9:00-11:00 AM GMT • Online</div>
+      </div>
+      <span class="date-badge">Available</span>
+    </div>
+    <div class="date-item">
+      <div>
+        <div class="date-title">Prototyping Workshop</div>
+        <div class="date-meta">Wednesday, January 29, 2025 • 9:00-10:30 AM GMT • Studio</div>
+      </div>
+      <span class="date-badge">Available</span>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -218,34 +285,28 @@
     document.getElementById('evt-ok').classList.remove('hidden');
   }
 </script>
+
 <!-- Call-to-action ribbon -->
 <section class="cta-call">
   <div class="wrap">
     <div class="cta-card" role="region" aria-label="Call AI-Solutions">
       <span class="cta-arrow" aria-hidden="true"></span>
-
       <div class="cta-left">
-        <!-- Phone icon (SVG) -->
         <div class="cta-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.86.32 1.7.59 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.27 1.64.47 2.5.59A2 2 0 0 1 22 16.92z"/>
           </svg>
         </div>
-
         <div class="cta-copy">
           <h2 class="cta-title">Call us for free</h2>
           <p class="cta-sub">Call us today at +44 191 123 4567 or email info@ai-solutions.co.uk</p>
         </div>
       </div>
-
       <div class="cta-right">
         <a class="cta-phone" href="tel:+441911234567">+44 191 123 4567</a>
-        <!-- Optional extras: -->
-        <!-- <a class="cta-email" href="mailto:info@ai-solutions.co.nz">info@ai-solutions.co.nz</a> -->
       </div>
     </div>
   </div>
 </section>
-
 </body>
 </html>
